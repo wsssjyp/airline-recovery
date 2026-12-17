@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: flight-service
+  datasource:
+    url: ${FLIGHT_DB_URL:jdbc:h2:file:./flight-service/data/state;MODE=PostgreSQL;DB_CLOSE_ON_EXIT=FALSE;WRITE_DELAY=0}
+    username: ${FLIGHT_DB_USERNAME:sa}
+    password: ${FLIGHT_DB_PASSWORD:}
+    hikari:
+      connection-timeout: 2000
+      validation-timeout: 1000
+  security:
+    user:
+      name: ${FLIGHT_API_USER:operator}
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    deserialization:
+      adjust-dates-to-context-time-zone: false
+server:
+  address: ${FLIGHT_BIND_ADDRESS:127.0.0.1}
+  port: ${FLIGHT_PORT:8081}
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+  endpoints:
+    web:
+      exposure:
+        include: health

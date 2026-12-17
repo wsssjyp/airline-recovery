@@ -1,0 +1,8 @@
+target/
+data/analytics/
+.venv-mcp/
+.idea/
+.vscode/
+*.iml
+*.log
+.env

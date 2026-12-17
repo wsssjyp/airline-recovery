@@ -1,0 +1,23 @@
+groups:
+  - name: airline-recovery
+    rules:
+      - alert: RecoveryScrapeFailed
+        expr: up{job="airline-recovery"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: '无法采集恢复服务 {{ $labels.instance }}'
+      - alert: RecoveryQueueNearLimit
+        expr: airline_analytics_queue_pending{job="airline-recovery"} / airline_analytics_queue_capacity{job="airline-recovery"} >= 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: '恢复任务积压达到队列容量的 80%'
+      - alert: RecoveryStepFailures
+        expr: sum by (instance, pool) (increase(airline_analytics_stage_duration_seconds_count{job="airline-recovery",outcome=~"failed|lease_lost"}[10m])) >= 3
+        labels:
+          severity: warning
+        annotations:
+          summary: '恢复服务 {{ $labels.pool }} 池近 10 分钟多次失败或失去租约'

@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    ports:
+      - "127.0.0.1:${AIRLINE_POSTGRES_PORT:-55432}:5432"
+    environment:
+      POSTGRES_PASSWORD: "${AIRLINE_POSTGRES_PASSWORD:?Set AIRLINE_POSTGRES_PASSWORD}"
+      AIRLINE_FLIGHT_DB_PASSWORD: "${AIRLINE_FLIGHT_DB_PASSWORD:?Set AIRLINE_FLIGHT_DB_PASSWORD}"
+      AIRLINE_RECOVERY_DB_PASSWORD: "${AIRLINE_RECOVERY_DB_PASSWORD:?Set AIRLINE_RECOVERY_DB_PASSWORD}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-databases.sql:/docker-entrypoint-initdb.d/10-airline.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+volumes:
+  postgres-data:

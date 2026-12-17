@@ -1,0 +1,163 @@
+{
+  "realm": "airline",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 900,
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "VIEWER"
+      },
+      {
+        "name": "OPERATOR"
+      },
+      {
+        "name": "REVIEWER"
+      },
+      {
+        "name": "RECOVERY_SERVICE"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "airline-gateway",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${AIRLINE_OIDC_GATEWAY_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "http://127.0.0.1:8088/__gateway/oidc-callback"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "airline API audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "airline-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "airline roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "airline_roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "airline-recovery",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${AIRLINE_OIDC_RECOVERY_SECRET}",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": true,
+      "protocolMappers": [
+        {
+          "name": "airline API audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "airline-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "airline roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "airline_roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "viewer",
+      "enabled": true,
+      "firstName": "Airline",
+      "lastName": "viewer",
+      "email": "viewer@airline.example",
+      "emailVerified": true,
+      "realmRoles": [
+        "VIEWER"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${AIRLINE_DEMO_VIEWER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "operator",
+      "enabled": true,
+      "firstName": "Airline",
+      "lastName": "operator",
+      "email": "operator@airline.example",
+      "emailVerified": true,
+      "realmRoles": [
+        "OPERATOR"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${AIRLINE_DEMO_OPERATOR_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "reviewer",
+      "enabled": true,
+      "firstName": "Airline",
+      "lastName": "reviewer",
+      "email": "reviewer@airline.example",
+      "emailVerified": true,
+      "realmRoles": [
+        "REVIEWER"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${AIRLINE_DEMO_REVIEWER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "service-account-airline-recovery",
+      "enabled": true,
+      "serviceAccountClientId": "airline-recovery",
+      "realmRoles": [
+        "RECOVERY_SERVICE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: [start-dev, --import-realm]
+    ports:
+      - "127.0.0.1:8180:8080"
+    environment:
+      AIRLINE_OIDC_GATEWAY_SECRET: ${AIRLINE_OIDC_GATEWAY_SECRET:?Set AIRLINE_OIDC_GATEWAY_SECRET}
+      AIRLINE_OIDC_RECOVERY_SECRET: ${AIRLINE_OIDC_RECOVERY_SECRET:?Set AIRLINE_OIDC_RECOVERY_SECRET}
+      AIRLINE_DEMO_VIEWER_PASSWORD: ${AIRLINE_DEMO_VIEWER_PASSWORD:?Set AIRLINE_DEMO_VIEWER_PASSWORD}
+      AIRLINE_DEMO_OPERATOR_PASSWORD: ${AIRLINE_DEMO_OPERATOR_PASSWORD:?Set AIRLINE_DEMO_OPERATOR_PASSWORD}
+      AIRLINE_DEMO_REVIEWER_PASSWORD: ${AIRLINE_DEMO_REVIEWER_PASSWORD:?Set AIRLINE_DEMO_REVIEWER_PASSWORD}
+    volumes:
+      - ./airline-realm.json:/opt/keycloak/data/import/airline-realm.json:ro
+      - keycloak-data:/opt/keycloak/data
+
+volumes:
+  keycloak-data:

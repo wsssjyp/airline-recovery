@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Airline recovery
+    folder: Airline
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: $AIRLINE_DASHBOARD_PATH

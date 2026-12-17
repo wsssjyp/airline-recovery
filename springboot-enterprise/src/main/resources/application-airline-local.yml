@@ -1,0 +1,10 @@
+server:
+  address: 127.0.0.1
+  port: ${SERVER_PORT:5000}
+
+spring:
+  datasource:
+    url: jdbc:h2:file:${AIRLINE_DATA_ROOT:./springboot-enterprise/data/analytics}/state;MODE=PostgreSQL;DB_CLOSE_ON_EXIT=FALSE;WRITE_DELAY=0
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""

@@ -1,0 +1,16 @@
+{
+  "properties": [
+    {
+      "name": "app.security.username",
+      "type": "java.lang.String",
+      "description": "Basic auth username for internal API access.",
+      "defaultValue": "admin"
+    },
+    {
+      "name": "app.security.password",
+      "type": "java.lang.String",
+      "description": "Basic auth password for internal API access.",
+      "defaultValue": "<set-APP_SECURITY_PASSWORD>"
+    }
+  ]
+}
